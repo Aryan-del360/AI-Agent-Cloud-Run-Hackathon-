@@ -1,3 +1,5 @@
 stripe
 python-dotenv
 requests
+# payment_agent dependencies
+flask

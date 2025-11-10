@@ -1,0 +1,4 @@
+# analytics_bi_agent dependencies
+# Add runtime dependencies here, e.g., pandas, numpy
+
+flask

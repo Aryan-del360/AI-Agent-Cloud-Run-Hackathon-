@@ -1,0 +1,4 @@
+# google_calendar_agent dependencies
+# e.g., google-api-python-client, google-auth
+
+flask

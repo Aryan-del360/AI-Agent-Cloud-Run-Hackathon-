@@ -1,0 +1,2 @@
+# cart_recovery_agent dependencies
+flask

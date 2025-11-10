@@ -1,0 +1,4 @@
+# Requirements specific to the YouTube agent
+google-api-python-client>=2.40.0
+google-auth>=2.0.0
+pytest>=7.0.0

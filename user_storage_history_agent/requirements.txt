@@ -1,0 +1,3 @@
+# user_storage_history_agent dependencies
+
+flask

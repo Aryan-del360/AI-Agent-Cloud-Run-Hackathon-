@@ -1,0 +1,2 @@
+# order_tracking_agent dependencies
+flask

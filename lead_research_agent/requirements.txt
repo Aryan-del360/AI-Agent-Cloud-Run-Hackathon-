@@ -1,0 +1,2 @@
+# lead_research_agent dependencies
+flask

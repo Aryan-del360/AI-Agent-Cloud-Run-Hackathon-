@@ -1,3 +1,81 @@
+# AI Agent Cloud Run Hackathon
+
+Multi-agent orchestration platform deployed to Google Cloud Run. This repo
+contains a set of specialized agents (content generation, recommendations,
+cart recovery, payment processing, analytics, YouTube automation, and more)
+plus an orchestrator that coordinates workflows.
+
+Why this project
+---------------
+
+We built a scalable, modular system of AI-enabled agents that collaborate to
+automate e-commerce workflows end-to-end. Agents communicate via an
+orchestrator and publish events that other agents subscribe to. The design
+shows how to use Cloud Run for serverless scaling, Cloud Build for CI, and
+Google AI (Gemini) for content generation.
+
+Demo & Try it
+-------------
+
+- Live demo URL: (paste Cloud Run service URL after deploying)
+- Demo video: (link to a 2–3 minute walkthrough — add after recording)
+
+Quick start
+-----------
+
+1. Authenticate to Google Cloud and set project:
+
+```bash
+gcloud auth login
+gcloud config set project YOUR_PROJECT_ID
+```
+
+2. Enable APIs if not already enabled:
+
+```bash
+gcloud services enable cloudrun.googleapis.com cloudbuild.googleapis.com iam.googleapis.com --project YOUR_PROJECT_ID
+```
+
+3. Deploy all agents (script added):
+
+```bash
+chmod +x ./scripts/deploy_to_cloud_run.sh
+./scripts/deploy_to_cloud_run.sh --project YOUR_PROJECT_ID --region us-central1 --allow-unauthenticated
+```
+
+Local ADK shim demo
+-------------------
+
+If you want a quick local demo without installing Google's ADK, run the shim:
+
+```bash
+python orchestrator/adk_shim.py
+```
+
+This will start two demo agents that exchange messages and print logs to
+stdout. Replace the shim with the real ADK before production.
+
+Files of interest
+-----------------
+
+- `orchestrator/agent_orchestrator.py` — core agent wiring and event handlers
+- `orchestrator/adk_shim.py` — local ADK shim used for demos and tests
+- `scripts/deploy_to_cloud_run.sh` — build & deploy script for Cloud Run
+- `diagrams/architecture.mmd` — mermaid architecture diagram for submission
+- `DEPLOYMENT.md` — deployment notes and prerequisites
+- `SUBMISSION.md` — Devpost submission draft (edit as needed)
+
+Contributing
+------------
+
+1. Pick an agent directory (e.g., `content_generation_agent`) and add code.
+2. Write unit tests under `tests/` and run with pytest.
+3. Use the deploy script to test Cloud Run deployments.
+
+License
+-------
+
+This project is licensed under the MIT License — see `LICENSE`.
 # Python Multi-Agent Architecture
 
 This repository contains a collection of Python-based agents designed to handle various tasks within an e-commerce or business automation system. Each agent is a self-contained service, capable of running independently or as part of a larger orchestrated workflow.

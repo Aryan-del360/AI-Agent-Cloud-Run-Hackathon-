@@ -1,9 +1,14 @@
+import os
 import time
 import google.generativeai as genai
 
-# Configure the Gemini API (replace with your actual API key or secure method)
+# Configure the Gemini API using an environment variable
 # For a production environment, use environment variables or a secrets manager.
-# genai.configure(api_key="YOUR_GEMINI_API_KEY")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+if GEMINI_API_KEY:
+    genai.configure(api_key=GEMINI_API_KEY)
+else:
+    print("Warning: GEMINI_API_KEY environment variable not set. Gemini API calls will not function.")
 
 def generate_image_with_imagen(product_details: dict, campaign_theme: str, creative_instructions: str = "") -> str:
     """

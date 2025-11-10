@@ -1,0 +1,15 @@
+# Local python env
+.venv/
+venv/
+
+# Credentials and secrets
+credentials.json
+Credentials.json.js
+.env
+
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+
+# Docker
+.dockerignore
